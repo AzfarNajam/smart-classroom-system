@@ -56,18 +56,17 @@
 **Registering a student**
 
 ```mermaid
-flowchart LR
-    A["👤 Enter ID<br/>and name"] --> B["📷 Capture about<br/>100 face images"] --> C["🧠 Train the<br/>LBPH model"]
+flowchart TD
+    A["👤 Enter ID and name"] --> B["📷 Capture about 100 face images"] --> C["🧠 Train the LBPH model"]
 ```
 
 **Taking attendance**
 
 ```mermaid
-flowchart LR
-    A["📷 Webcam"] --> B["🔍 Find faces<br/>Haar cascade"] --> C["🧠 Compare with<br/>trained model"] --> D{"Known<br/>student?"}
-    D -- Yes --> E["✅ Record<br/>once"]
-    D -- No --> F["❔ Show as<br/>Unknown"]
-    E --> G["📄 CSV file"] --> H["📧 Email to<br/>teacher"]
+flowchart TD
+    A["📷 Find faces on the webcam"] --> B["🧠 Compare with the trained model"] --> C{"Known student?"}
+    C -- Yes --> D["✅ Record once in the CSV file"] --> E["📧 Email to the teacher"]
+    C -- No --> F["❔ Show as Unknown"]
 ```
 
 Recognition runs for up to 10 minutes, or until you press `q`. The report is emailed when attendance is started from the teacher panel.
