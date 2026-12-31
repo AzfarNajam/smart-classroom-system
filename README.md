@@ -12,14 +12,14 @@
 </p>
 
 <p align="center">
-  A final year project that takes class attendance with a webcam and switches the light on when someone walks in.<br>
+  A final year project that takes class attendance with a webcam and automates the classroom with motion sensors.<br>
   It recognises registered students, saves the attendance to a CSV file and emails it to the teacher.
 </p>
 
 <p align="center">
   <a href="#-screenshots">Screenshots</a> ·
   <a href="#%EF%B8%8F-how-it-works">How it works</a> ·
-  <a href="#-smart-light">Smart light</a> ·
+  <a href="#-classroom-automation">Classroom automation</a> ·
   <a href="#-setup">Setup</a> ·
   <a href="#-mobile-app">Mobile app</a> ·
   <a href="#-privacy">Privacy</a>
@@ -51,7 +51,7 @@
 | 👩‍🏫 | **Teacher panel** | Pick a teacher and attendance starts |
 | 📧 | **Email report** | Sends the attendance file to the selected teacher |
 | 🗄️ | **Teacher list** | Names and emails are stored in MySQL |
-| 💡 | **Smart light** | Two motion sensors and an Arduino switch the light on and off |
+| 🏫 | **Classroom automation** | Motion sensors and an Arduino switch classroom devices on when there is movement, and off when there is none |
 | 📱 | **Mobile app** | Interface prototype for controlling devices |
 
 ## ⚙️ How it works
@@ -86,18 +86,22 @@ A report looks like this (sample data):
 
 - 🖥️ A small Windows PC (this project used an old micro PC, not a Raspberry Pi)
 - 📷 A webcam
-- 🔌 An Arduino Uno, two PIR motion sensors, a relay module and a light
+- 🔌 An Arduino Uno, two PIR motion sensors and a relay module
+- 💡 A light, used as the test device
 - 🪵 A wooden kiosk that holds the screen and webcam, with an arm above for the light and its sensors
 
-## 💡 Smart light
+## 🏫 Classroom automation
 
-The light comes on when either sensor sees movement, and goes off after 5 seconds without any. It runs on the Arduino by itself, separately from the attendance program.
+When either sensor sees movement, the Arduino switches the relay on. After 5 seconds without movement, it switches it off again. It runs on the Arduino by itself, separately from the attendance program.
+
+We tested it with a light because that was the easiest device to wire up. The Arduino only controls a relay, so the same code can switch other classroom devices too, such as fans.
 
 ```mermaid
 flowchart TD
     P1["🚶 PIR sensor 1"] -- "OUT to D2" --> U["🔌 Arduino Uno"]
     P2["🚶 PIR sensor 2"] -- "OUT to D10" --> U
-    U -- "D7 to IN" --> R["⚡ Relay module"] --> L["💡 Light"]
+    U -- "D7 to IN" --> R["⚡ Relay module"] --> L["💡 Light<br/>(tested)"]
+    R -.-> F["🌀 Fan or other<br/>devices"]
 ```
 
 | Part | Arduino Uno pin |
@@ -106,7 +110,7 @@ flowchart TD
 | Second PIR sensor, OUT | D10 |
 | Relay, IN | D7 |
 
-To use it, open [`arduino/smart_light/smart_light.ino`](arduino/smart_light/smart_light.ino) in the Arduino IDE, choose **Arduino Uno** and upload. The Serial Monitor (9600 baud) shows each time the light changes:
+To use it, open [`arduino/smart_classroom/smart_classroom.ino`](arduino/smart_classroom/smart_classroom.ino) in the Arduino IDE, choose **Arduino Uno** and upload. The Serial Monitor (9600 baud) shows each change. The messages say "Light" because that was the test device:
 
 ```
 Setup complete, entering loop...
@@ -115,11 +119,17 @@ No motion detected for timeout period. Light turned OFF.
 Motion detected by PIR 1! Light turned ON.
 ```
 
+**To automate more of the room**
+
+- Give each device its own relay, and connect every relay's IN to D7. They all switch together.
+- Use relays rated for the device. Fans and motors need more than a small light.
+- Raise `timeout` in the code for a real class, for example `600000` for 10 minutes, so nothing turns off while students sit still.
+
 > [!NOTE]
 > The original file was lost. The pins, timing and messages here are the original ones, and the main loop was rewritten to match them.
 
 > [!WARNING]
-> The light side of the relay carries mains voltage. Disconnect the power before touching it.
+> The device side of the relay carries mains voltage. Disconnect the power before touching it, and have an electrician do any permanent wiring.
 
 ## 🚀 Setup
 
@@ -176,7 +186,7 @@ npm run android
 ├── TrainingImageLabel/      Trained model (kept off GitHub)
 ├── StudentDetails/          Student list (kept off GitHub)
 ├── Attendance/              Attendance reports (kept off GitHub)
-├── arduino/smart_light/     Motion-controlled light
+├── arduino/smart_classroom/ Motion-based classroom automation
 ├── mobile-app/              React Native prototype
 └── docs/                    Images for this page
 ```

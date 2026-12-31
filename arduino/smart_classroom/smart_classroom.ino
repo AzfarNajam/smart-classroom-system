@@ -1,8 +1,9 @@
 /*
-  Smart Classroom light (Arduino Uno)
+  Smart Classroom automation (Arduino Uno)
 
-  Turns the light on when either motion sensor sees someone, and off again
-  after 5 seconds without motion.
+  Switches the classroom on when either motion sensor sees someone, and off
+  again after 5 seconds without motion. It was tested with a light. Any device
+  wired through a relay on the same signal is switched the same way.
 
   The original sketch file was lost. The pins, timeout, setup() and serial
   messages are taken from a video of it running. loop() was not visible in the
