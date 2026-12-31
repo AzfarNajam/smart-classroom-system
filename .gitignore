@@ -1,0 +1,24 @@
+# Passwords and real teacher details
+config.ini
+teacher_emails.sql
+
+# Student photos, names, attendance and the trained face model
+Attendance/*
+StudentDetails/*
+TrainingImage/*
+TrainingImageLabel/*
+!*/.gitkeep
+
+# Builds (the .exe packs student photos inside it)
+build/
+dist/
+*.exe
+*.spec
+*.lnk
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+env/
