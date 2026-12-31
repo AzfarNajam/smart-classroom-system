@@ -49,7 +49,7 @@ const HomeScreen = () => {
               selectedTab === 'Category 1' && styles.selectedTabText,
             ]}
           >
-            Living Room
+            Classroom 101
           </Text>
           
         </TouchableOpacity>
@@ -66,23 +66,7 @@ const HomeScreen = () => {
               selectedTab === 'Category 2' && styles.selectedTabText,
             ]}
           >
-            Bed Room
-          </Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={[
-            styles.tabButton,
-            selectedTab === 'Category 3' && styles.selectedTabButton,
-          ]}
-          onPress={() => handleTabChange('Category 3')}
-        >
-          <Text
-            style={[
-              styles.tabText,
-              selectedTab === 'Category 3' && styles.selectedTabText,
-            ]}
-          >
-            Others
+            Classroom 421
           </Text>
         </TouchableOpacity>
        

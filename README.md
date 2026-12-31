@@ -6,18 +6,20 @@
   <img src="https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3">
   <img src="https://img.shields.io/badge/OpenCV-LBPH-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white" alt="OpenCV LBPH">
   <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL">
+  <img src="https://img.shields.io/badge/Arduino-Uno-00878F?style=for-the-badge&logo=arduino&logoColor=white" alt="Arduino Uno">
   <img src="https://img.shields.io/badge/React_Native-0.71-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React Native 0.71">
   <img src="https://img.shields.io/badge/License-MIT-10B981?style=for-the-badge" alt="MIT License">
 </p>
 
 <p align="center">
-  A final year project that takes class attendance with a webcam.<br>
+  A final year project that takes class attendance with a webcam and switches the light on when someone walks in.<br>
   It recognises registered students, saves the attendance to a CSV file and emails it to the teacher.
 </p>
 
 <p align="center">
   <a href="#-screenshots">Screenshots</a> ·
   <a href="#%EF%B8%8F-how-it-works">How it works</a> ·
+  <a href="#-smart-light">Smart light</a> ·
   <a href="#-setup">Setup</a> ·
   <a href="#-mobile-app">Mobile app</a> ·
   <a href="#-privacy">Privacy</a>
@@ -49,6 +51,7 @@
 | 👩‍🏫 | **Teacher panel** | Pick a teacher and attendance starts |
 | 📧 | **Email report** | Sends the attendance file to the selected teacher |
 | 🗄️ | **Teacher list** | Names and emails are stored in MySQL |
+| 💡 | **Smart light** | Two motion sensors and an Arduino switch the light on and off |
 | 📱 | **Mobile app** | Interface prototype for controlling devices |
 
 ## ⚙️ How it works
@@ -83,7 +86,40 @@ A report looks like this (sample data):
 
 - 🖥️ A small Windows PC (this project used an old micro PC, not a Raspberry Pi)
 - 📷 A webcam
-- 🔌 An Arduino was also part of the project. Its sketch is not in this repository yet.
+- 🔌 An Arduino Uno, two PIR motion sensors, a relay module and a light
+- 🪵 A wooden kiosk that holds the screen and webcam, with an arm above for the light and its sensors
+
+## 💡 Smart light
+
+The light comes on when either sensor sees movement, and goes off after 5 seconds without any. It runs on the Arduino by itself, separately from the attendance program.
+
+```mermaid
+flowchart TD
+    P1["🚶 PIR sensor 1"] -- "OUT to D2" --> U["🔌 Arduino Uno"]
+    P2["🚶 PIR sensor 2"] -- "OUT to D10" --> U
+    U -- "D7 to IN" --> R["⚡ Relay module"] --> L["💡 Light"]
+```
+
+| Part | Arduino Uno pin |
+|---|---|
+| First PIR sensor, OUT | D2 |
+| Second PIR sensor, OUT | D10 |
+| Relay, IN | D7 |
+
+To use it, open [`arduino/smart_light/smart_light.ino`](arduino/smart_light/smart_light.ino) in the Arduino IDE, choose **Arduino Uno** and upload. The Serial Monitor (9600 baud) shows each time the light changes:
+
+```
+Setup complete, entering loop...
+Motion detected by PIR 2! Light turned ON.
+No motion detected for timeout period. Light turned OFF.
+Motion detected by PIR 1! Light turned ON.
+```
+
+> [!NOTE]
+> The original file was lost. The pins, timing and messages here are the original ones, and the main loop was rewritten to match them.
+
+> [!WARNING]
+> The light side of the relay carries mains voltage. Disconnect the power before touching it.
 
 ## 🚀 Setup
 
@@ -140,6 +176,7 @@ npm run android
 ├── TrainingImageLabel/      Trained model (kept off GitHub)
 ├── StudentDetails/          Student list (kept off GitHub)
 ├── Attendance/              Attendance reports (kept off GitHub)
+├── arduino/smart_light/     Motion-controlled light
 ├── mobile-app/              React Native prototype
 └── docs/                    Images for this page
 ```
